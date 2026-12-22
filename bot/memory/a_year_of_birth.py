@@ -30,11 +30,14 @@ A_BIRTH_YEAR = (
     "Noted - {turned} this year, going by {born}.",
 )
 
-# "i was born in 1990", "born in june 1990", "i was born 1990". The year has to
-# follow "born" closely, so "i was born in a village in 1990" is still the year, and a line about a
-# birth that is not theirs ("my daughter was born in 2015") is refused below.
+# Keep the short gap for dates like "born in june 1990". For a longer gap,
+# require a first-person birthplace ("i was born in a village in 1990"),
+# not a later event like "i was born in Rome and moved in 1990".
 _A_BORN = re.compile(
-    r"\b(?:i\s+was\s+born|i\s+am\s+born|im\s+born|born)\b[^0-9]{0,14}\b(1[89]\d\d|20\d\d)\b", re.I)
+    r"\b(?:(?:i\s+was|i\s+am|im)\s+born\s+in"
+    r"(?:\s+(?!(?:and|but|then)\b)[^\W\d_]+){1,3}\s+in\s+"
+    r"|(?:(?:i\s+was|i\s+am|im)\s+)?born\b[^0-9]{0,14})"
+    r"\b(1[89]\d\d|20\d\d)\b", re.I)
 # The subject of "born" has to be the person chatting: "my son was born in 2015" is his year.
 _SOMEONE_ELSE_BORN = re.compile(
     r"\b(?:my|his|her|their|our|your|its)\s+(?:\w+\s+){0,2}?(?:was|were|is|are)\s+born\b", re.I)
