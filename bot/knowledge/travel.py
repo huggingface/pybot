@@ -4344,7 +4344,8 @@ def _time_zone(memory, understood):
         # "what time is it in new york when its 3pm here" asks for the sum, not the clock.
         hour = int(given.group(1)) % 12 + (12 if given.group(3) == "pm" else 0)
         minute = int(given.group(2) or 0)
-        there_given = _clock(hour + int(gap), minute + (30 if gap % 1 else 0))
+        total_minutes = hour * 60 + minute + round(gap * 60)
+        there_given = _clock(*divmod(total_minutes, 60))
         return (f"{given.group(1)}{':' + given.group(2) if given.group(2) else ''}"
                 f"{given.group(3)} here is {there_given} in {name}.")
     there, here = _now_there(gap)
